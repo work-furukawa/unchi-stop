@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>うんちストップ</title>
+<meta name="description" content="ブルブル震えたお尻を刺して、うんちを止めるひまつぶしゲーム">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/mochiy-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-screen="title">
+<div id="background"></div>
+
+<main id="title" class="screen">
+  <div class="card">
+    <header class="brand">
+      <img src="assets/logo.svg" alt="@艦長" width="1024" height="1330">
+      <h1><span>うんち</span><span>ストップ</span></h1>
+    </header>
+    <div class="intro">
+      <div id="hero" class="animal is-shaking"></div>
+      <p>ブルブルしたら<br>お尻の真ん中を刺せ！<br><small>3回もらしたらおしまい</small></p>
+    </div>
+    <div id="difficulties" role="group" aria-label="難易度を選んでスタート"></div>
+    <div class="row">
+      <button class="btn sub" id="open-settings">設定</button>
+      <button class="btn sub" data-mute></button>
+    </div>
+  </div>
+</main>
+
+<main id="settings" class="screen">
+  <div class="card">
+    <h2>設定</h2>
+    <div id="options"></div>
+    <button class="btn" id="close-settings">もどる</button>
+  </div>
+</main>
+
+<main id="game" class="screen">
+  <div class="hud">
+    <div class="stat"><small id="hud-level"></small><b id="time">0.0秒</b></div>
+    <div id="misses" role="img"></div>
+    <button class="btn sub" id="pause">一時停止</button>
+  </div>
+  <div id="field"></div>
+  <div id="count" aria-live="assertive"></div>
+  <div id="paused" class="overlay" hidden>
+    <div class="card">
+      <h2>一時停止中</h2>
+      <button class="btn" id="resume">つづける</button>
+      <button class="btn sub" data-mute></button>
+      <button class="btn sub" data-title>やめる</button>
+    </div>
+  </div>
+  <div id="result" class="overlay" hidden>
+    <div class="card">
+      <h2 id="result-heading"></h2>
+      <p class="score"><small id="result-level"></small><b id="result-time"></b></p>
+      <p id="result-detail"></p>
+      <button class="btn" id="retry">もう一回</button>
+      <button class="btn sub" data-title>タイトルへ</button>
+    </div>
+  </div>
+</main>
+<noscript>JavaScriptを有効にすると遊べます。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
